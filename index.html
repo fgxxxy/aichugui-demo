@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fa">
+  <title>爱初贵 · 情感支持原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="爱初贵首页">
+        <span class="brand-mark">爱</span>
+        <span><strong>爱初贵</strong><small>关系与成长支持</small></span>
+      </a>
+      <div class="nav-label">情感支持</div>
+      <nav class="nav-group" aria-label="情感支持">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>首页</button>
+        <button class="nav-item" data-view="listen"><span class="nav-icon">◌</span>倾听与梳理</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">↗</span>沟通练习室</button>
+        <button class="nav-item" data-view="review"><span class="nav-icon">↻</span>关系复盘</button>
+      </nav>
+      <div class="nav-label nav-label-spaced">其他支持</div>
+      <nav class="nav-group" aria-label="其他支持">
+        <button class="nav-item" data-view="toolbox"><span class="nav-icon">▦</span>成长工具箱</button>
+        <button class="nav-item" data-view="resources"><span class="nav-icon">＋</span>资源导航</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-mini"><span class="dot"></span><span>本地演示<br><b>内容不会上传</b></span></div>
+        <div class="sidebar-note">这是一款日常自助与沟通练习工具，不是心理诊断或治疗服务。</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">爱初贵 <span>/</span> <b id="crumb">首页</b></div>
+        <div class="top-actions"><span class="prototype-tag"><i></i>课程原型 · 模拟回复</span><button class="avatar" aria-label="演示用户">同</button></div>
+      </header>
+      <div class="content-wrap">
+        <section class="view active" id="view-home">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> 给情绪一点空间</div>
+              <h1>你好，先从你现在<br class="mobile-break">最在意的事开始。</h1>
+              <p class="intro">不用马上找到答案。我们可以先把事情、感受和你在意的需要理清楚。</p>
+            </div>
+            <div class="date-pill"><span class="sun-dot"></span> 今天 · 自我关怀时间</div>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-card">
+              <div class="hero-card-top"><span class="hero-icon">◌</span><span class="mini-label">情感支持 · 从这里开始</span></div>
+              <h2>想说说最近发生的事吗？</h2>
+              <p>先不急着判断对错。用几句话讲讲发生了什么、你有什么感受。</p>
+              <button class="button button-primary" data-open="listen">开始梳理 <span>→</span></button>
+              <div class="hero-foot"><span>约 3 分钟</span><span>·</span><span>可以随时退出</span></div>
+            </div>
+            <div class="companion-card" id="companion-card">
+              <div class="companion-portrait"><img src="assets/chugui-avatar.svg" alt="数字引导员初贵的插画形象"></div>
+              <div class="companion-body"><div class="companion-label"><span class="companion-status-dot"></span> 数字引导员 · 初贵</div><h2>从一个小小的停顿开始</h2><p>我会引导你选择今天想整理的事。随时可以跳过或关闭形象。</p><button class="button button-secondary" data-open="ritual">开始今日整理 <span>→</span></button><button class="companion-hide" id="companion-toggle" type="button">隐藏形象</button></div>
+            </div>
+          </div>
+          <div class="section-head"><div><h2>选择一个服务窗口</h2><p>按当下需要进入，模块彼此独立。</p></div><span class="section-index">01 / 03</span></div>
+          <div class="module-grid">
+            <button class="module-card" data-open="listen"><span class="module-symbol symbol-teal">◌</span><span class="module-title">倾听与情绪梳理</span><span class="module-desc">把发生的事、感受和需要分开看</span><span class="module-arrow">→</span></button>
+            <button class="module-card" data-open="practice"><span class="module-symbol symbol-coral">↗</span><span class="module-title">沟通练习室</span><span class="module-desc">准备一段更清楚、更尊重彼此的表达</span><span class="module-arrow">→</span></button>
+            <button class="module-card" data-open="review"><span class="module-symbol symbol-yellow">↻</span><span class="module-title">关系复盘</span><span class="module-desc">回看互动，找出下一步的小行动</span><span class="module-arrow">→</span></button>
+          </div>
+          <div class="section-head section-head-small"><div><h2>更多支持</h2><p>情感是主线，也可以按需要使用其他模块。</p></div><span class="section-index">02 / 03</span></div>
+          <div class="support-row">
+            <button class="support-card" data-open="toolbox"><span class="support-icon icon-blue">▦</span><span><b>成长工具箱</b><small>边界表达、压力整理、自我觉察</small></span><span class="module-arrow">→</span></button>
+            <button class="support-card" data-open="resources"><span class="support-icon icon-green">＋</span><span><b>专业资源导航</b><small>校园、医疗、社会与安全支持入口</small></span><span class="module-arrow">→</span></button>
+            <button class="support-card" data-open="handoff"><span class="support-icon icon-handoff">↗</span><span><b>跨平台接力卡</b><small>由你决定带走哪些信息</small></span><span class="module-arrow">→</span></button>
+          </div>
+          <div class="notice-strip"><span class="notice-icon">i</span><span><b>关于本演示</b> 当前回复由本地规则模拟，不接入真实 AI，不会保存或上传输入内容。</span><button data-open="resources">查看支持边界</button></div>
+        </section>
+
+        <section class="view" id="view-ritual">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 开场仪式 · 可随时跳过</div><h1>给今天的自己一点空间</h1><p>用两个选择确定你想怎么开始。这里不做心理测评，也不会保存选择。</p></div>
+          <div class="ritual-layout">
+            <div class="ritual-guide"><img src="assets/chugui-avatar.svg" alt="数字引导员初贵"><span>数字引导员 · 初贵</span><p id="ritual-guide-text">先选一个最接近此刻的感受。没有正确答案。</p></div>
+            <div class="panel ritual-panel">
+              <div class="ritual-progress" aria-label="开场进度"><i class="current"></i><i></i><i></i></div>
+              <div id="ritual-step-1" class="ritual-step"><div class="panel-kicker">第一步 · 此刻</div><h2>你现在更接近哪种感受？</h2><div class="ritual-options" role="group" aria-label="选择此刻感受"><button type="button" data-mood="有点乱">有点乱</button><button type="button" data-mood="委屈">委屈</button><button type="button" data-mood="平静">平静</button><button type="button" data-mood="说不清">说不清</button></div><button class="button button-primary" id="ritual-next-1" type="button">继续 <span>→</span></button></div>
+              <div id="ritual-step-2" class="ritual-step" hidden><div class="panel-kicker">第二步 · 期待</div><h2>今天想先做哪一件事？</h2><div class="ritual-options" role="group" aria-label="选择整理方式"><button type="button" data-mode="listen">先说一说</button><button type="button" data-mode="practice">练习表达</button><button type="button" data-mode="review">回看互动</button></div><button class="button button-primary" id="ritual-next-2" type="button">看看我的起点 <span>→</span></button></div>
+              <div id="ritual-step-3" class="ritual-step" hidden><div class="panel-kicker">第三步 · 起点</div><h2>从这里开始就好</h2><p id="ritual-summary"></p><button class="button button-primary" id="ritual-enter" type="button">进入服务窗口 <span>→</span></button></div>
+              <button class="ritual-skip" id="ritual-skip" type="button">跳过开场，直接倾听与梳理</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-listen">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 情感支持 · 窗口 01</div><h1>倾听与情绪梳理</h1><p>先描述具体发生的事。我们会把事实、感受和需要分开整理。</p></div>
+          <div class="workspace-grid">
+            <div class="panel">
+              <div class="panel-head"><div><span class="panel-kicker">写给自己</span><h2>现在最想理清哪件事？</h2></div><span class="step-count">01</span></div>
+              <label class="field-label" for="listen-input">发生了什么？</label>
+              <textarea id="listen-input" rows="4" placeholder="只写你愿意分享的内容。可以用“刚才……让我……”开头。"></textarea>
+              <div class="prompt-chips"><button data-fill="我不知道该怎么开口表达我的感受。">不知道怎么开口</button><button data-fill="我们刚刚有了分歧，我想先冷静一下。">刚发生了分歧</button><button data-fill="我最近一直在反复想一段关系。">反复想一段关系</button></div>
+              <button class="button button-primary" id="reflect-btn">帮我整理 <span>→</span></button>
+              <div class="panel-foot">请避免输入真实姓名、电话、住址等可识别信息。</div>
+              <button class="quiet-link" data-open="handoff" type="button">结束整理并制作接力卡 →</button>
+            </div>
+            <div class="panel result-panel" id="listen-result">
+              <div class="empty-state"><span class="empty-orbit">◌</span><h3>你的整理结果会出现在这里</h3><p>我们会用“事实—感受—需要—下一步”帮助你组织想法，不替你决定关系。</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-practice">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 情感支持 · 窗口 02</div><h1>沟通练习室</h1><p>先练习表达自己的体验和请求，不预设对方的想法，也不追求“话术控制”。</p></div>
+          <div class="workspace-grid">
+            <div class="panel">
+              <div class="panel-head"><div><span class="panel-kicker">表达草稿</span><h2>这次沟通，你想达成什么？</h2></div><span class="step-count">02</span></div>
+              <label class="field-label" for="goal-select">沟通目标</label>
+              <select id="goal-select"><option value="表达感受">表达感受</option><option value="提出一个请求">提出一个请求</option><option value="说明个人边界">说明个人边界</option><option value="邀请一次平静的交流">邀请一次平静的交流</option></select>
+              <label class="field-label" for="practice-event">具体情境</label>
+              <textarea id="practice-event" rows="3" placeholder="例如：聊天时对方很久没有回应，我有些不安。"></textarea>
+              <label class="field-label" for="practice-need">你希望对方理解什么？</label>
+              <input id="practice-need" type="text" placeholder="例如：我希望我们能约定一个方便沟通的时间">
+              <button class="button button-primary" id="draft-btn">生成练习草稿 <span>→</span></button>
+              <button class="quiet-link" data-open="handoff" type="button">结束练习并制作接力卡 →</button>
+            </div>
+            <div class="panel result-panel" id="draft-result">
+              <div class="empty-state"><span class="empty-orbit coral-orbit">↗</span><h3>从“我”开始表达</h3><p>草稿会保留你的选择权。你可以修改、删除或不发送。</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-review">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 情感支持 · 窗口 03</div><h1>关系复盘</h1><p>复盘是理解互动，不是给任何一方贴标签或替你下结论。</p></div>
+          <div class="panel">
+            <div class="panel-head"><div><span class="panel-kicker">一次小复盘</span><h2>按四个部分回看这件事</h2></div><span class="step-count">03</span></div>
+            <div class="review-fields">
+              <div><label class="field-label" for="review-event">01 · 发生的事实</label><textarea id="review-event" rows="3" placeholder="只写能被观察到的具体行为"></textarea></div>
+              <div><label class="field-label" for="review-feeling">02 · 我的感受</label><textarea id="review-feeling" rows="3" placeholder="例如：失落、紧张、委屈，也可以是混合感受"></textarea></div>
+              <div><label class="field-label" for="review-need">03 · 我在意的需要</label><textarea id="review-need" rows="3" placeholder="例如：尊重、明确、陪伴、空间"></textarea></div>
+              <div><label class="field-label" for="review-next">04 · 一个可选的小行动</label><textarea id="review-next" rows="3" placeholder="选择一件你能控制、并且愿意尝试的事"></textarea></div>
+            </div>
+            <button class="button button-primary" id="review-btn">生成复盘卡片 <span>→</span></button>
+            <div class="review-output" id="review-result" aria-live="polite"></div>
+            <button class="quiet-link" data-open="handoff" type="button">结束复盘并制作接力卡 →</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-handoff">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 收尾仪式 · 跨平台接力</div><h1>带走你愿意带走的</h1><p>写一张简短接力卡，在网页和小程序之间手动传递。卡片不包含本次对话原文，复制前仍请检查是否有隐私信息。</p></div>
+          <div class="workspace-grid">
+            <div class="panel"><div class="panel-head"><div><span class="panel-kicker">我的接力卡</span><h2>给下次的自己留一个起点</h2></div><span class="step-count">✦</span></div>
+              <label class="field-label" for="handoff-mood">现在的感受</label><select id="handoff-mood"><option>说不清</option><option>有点乱</option><option>委屈</option><option>平静</option><option>比刚才稳定一些</option></select>
+              <label class="field-label" for="handoff-mode">下次先做什么</label><select id="handoff-mode"><option value="listen">倾听与梳理</option><option value="practice">沟通练习</option><option value="review">关系复盘</option></select>
+              <label class="field-label" for="handoff-next">我愿意尝试的一小步（选填）</label><input id="handoff-next" maxlength="80" placeholder="例如：明天找一个安静时间再想想">
+              <button class="button button-primary" id="handoff-create" type="button">生成接力卡 <span>→</span></button><div class="panel-foot">卡片只在当前页面生成，不自动上传或保存。</div>
+            </div>
+            <div class="panel"><div class="panel-head"><div><span class="panel-kicker">在另一端继续</span><h2>粘贴接力卡</h2></div></div><label class="field-label" for="handoff-import">从网页或小程序复制的接力卡</label><textarea id="handoff-import" rows="5" placeholder="在这里粘贴你自己复制的接力卡"></textarea><button class="button button-secondary" id="handoff-restore" type="button">读取接力卡</button><div class="handoff-preview" id="handoff-preview" aria-live="polite"></div></div>
+          </div>
+          <div class="panel handoff-output" id="handoff-output" hidden><div class="panel-kicker">收尾卡片</div><h2>今天先到这里</h2><p>这份卡片由你决定是否复制。需要暂停时，也可以直接关闭页面。</p><textarea id="handoff-code" rows="6" readonly aria-label="接力卡文本"></textarea><button class="button button-primary" id="handoff-copy" type="button">复制接力卡</button></div>
+        </section>
+
+        <section class="view" id="view-toolbox">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 其他支持 · 可扩展模块</div><h1>成长工具箱</h1><p>除情感关系外，也支持自我觉察、边界练习和校园生活中的日常压力整理。</p></div>
+          <div class="tool-grid">
+            <button class="tool-card" data-tool="boundary"><span class="tool-mark mark-coral">01</span><b>边界表达卡</b><small>把“不舒服”变成清晰、尊重的表达。</small><span class="tool-link">打开工具 →</span></button>
+            <button class="tool-card" data-tool="pause"><span class="tool-mark mark-yellow">02</span><b>冲突暂停卡</b><small>在情绪升高时，给双方一个暂停和回到沟通的时间。</small><span class="tool-link">打开工具 →</span></button>
+            <button class="tool-card" data-tool="stress"><span class="tool-mark mark-blue">03</span><b>压力整理卡</b><small>适用于课程、生活变化和关系交织带来的压力。</small><span class="tool-link">打开工具 →</span></button>
+            <button class="tool-card" data-tool="talk"><span class="tool-mark mark-green">04</span><b>谈话准备清单</b><small>先写下目标、底线、想问的问题和支持方式。</small><span class="tool-link">打开工具 →</span></button>
+            <button class="tool-card" data-tool="needs"><span class="tool-mark mark-lilac">05</span><b>关系需求清单</b><small>厘清我重视什么、可协商什么、暂时不确定什么。</small><span class="tool-link">打开工具 →</span></button>
+            <button class="tool-card" data-tool="journal"><span class="tool-mark mark-cyan">06</span><b>情绪日记</b><small>仅在本次页面内整理；离开后不会保留。</small><span class="tool-link">打开工具 →</span></button>
+          </div>
+          <div class="tool-detail" id="tool-detail"><span class="empty-orbit">▦</span><h3>选择一张工具卡</h3><p>工具箱按模块扩展，课程原型优先验证与情感支持相关的使用场景。</p></div>
+        </section>
+
+        <section class="view" id="view-resources">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 其他支持 · 独立资源模块</div><h1>资源导航</h1><p>当自助工具不够时，连接现实中的支持。资源信息应以学校和所在地的官方渠道为准。</p></div>
+          <div class="resource-grid">
+            <article class="resource-card"><span class="resource-number">A</span><h2>校园心理支持</h2><p>查找学校官网或学生手册中的心理中心、预约流程和开放时间。</p><span class="resource-meta">请使用学校官方信息核对</span></article>
+            <article class="resource-card"><span class="resource-number coral-number">B</span><h2>医疗与健康服务</h2><p>持续或明显影响生活的困扰，可咨询正规医疗机构或学校健康服务。</p><span class="resource-meta">本原型不提供诊断或治疗</span></article>
+            <article class="resource-card"><span class="resource-number yellow-number">C</span><h2>可信任的人</h2><p>可以联系你信任的朋友、家人、辅导员或其他现实支持者。</p><span class="resource-meta">由你决定联系谁、分享多少</span></article>
+            <article class="resource-card"><span class="resource-number green-number">D</span><h2>人身安全与紧急情况</h2><p>若正处于即时危险，先到安全地点并联系当地紧急服务或身边可提供帮助的人。</p><span class="resource-meta">中国大陆：紧急情况可拨 110 / 120</span></article>
+          </div>
+          <div class="resource-boundary"><div class="boundary-mark">!</div><div><b>专业资源是独立模块</b><p>导航范围可按实际需求和核验能力扩展到校园、医疗、社会支持及安全资源，不局限于法律咨询。未核实的机构名称、电话和承诺不会展示。</p></div></div>
+          <div class="source-box"><b>演示用说明</b><span>当前页面为通用导航示例。正式版需逐条核验机构、适用地区、联系方式、开放时间与更新时间。</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

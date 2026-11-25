@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title id="title">初贵数字引导员</title>
+  <defs>
+    <clipPath id="circle"><circle cx="160" cy="160" r="156"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9efeb"/><stop offset="1" stop-color="#f7eee9"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2a7777"/><stop offset="1" stop-color="#205d68"/></linearGradient>
+  </defs>
+  <g clip-path="url(#circle)">
+    <path fill="url(#bg)" d="M0 0h320v320H0z"/>
+    <circle cx="251" cy="73" r="58" fill="#f4d8bb" opacity=".48"/>
+    <path d="M47 335c8-72 49-111 113-111s105 39 113 111" fill="url(#shirt)"/>
+    <path d="M129 233c8 18 20 26 31 26s23-8 31-26l-4-27h-54z" fill="#e3ab88"/>
+    <path d="M122 227c12 16 25 24 38 24s26-8 38-24l15 13c-11 29-28 46-53 46s-42-17-53-46z" fill="#f5f9f5"/>
+    <path d="M92 135c-12-63 22-99 74-100 51-1 78 34 69 101l-5 57H99z" fill="#29333a"/>
+    <path d="M106 130c0-49 22-75 59-75 36 0 58 26 58 75v38c0 48-26 77-61 77s-56-28-56-76z" fill="#f0bf9f"/>
+    <path d="M103 126c7-55 37-79 76-76 22 2 41 15 50 37-18-5-35-18-46-26-18 22-42 35-80 38z" fill="#29333a"/>
+    <path d="M112 95c-6 20-7 43-4 69-10-14-14-32-9-52z" fill="#29333a"/>
+    <path d="M217 86c12 19 14 43 8 76l-2 9-9-45z" fill="#29333a"/>
+    <path d="M122 151c8-5 17-5 25-1M176 150c8-4 17-4 25 1" fill="none" stroke="#58433f" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="136" cy="157" rx="3.6" ry="4.3" fill="#2f3032"/>
+    <ellipse cx="187" cy="157" rx="3.6" ry="4.3" fill="#2f3032"/>
+    <path d="M160 160c-1 12-5 18-2 22 2 2 6 2 9 0" fill="none" stroke="#ca957b" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M145 198c11 7 24 7 35 0" fill="none" stroke="#9c635b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M117 182c6 5 12 6 18 5M192 187c6 1 12 0 18-5" fill="none" stroke="#e8a794" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <path d="M95 149c-9-3-13 2-12 13 1 14 9 22 20 21M226 149c9-3 13 2 12 13-1 14-9 22-20 21" fill="#e8b493"/>
+    <path d="M91 333c2-27 7-52 18-76M229 257c11 24 16 49 18 76" fill="none" stroke="#74a5a1" stroke-width="3" opacity=".35"/>
+  </g>
+  <circle cx="160" cy="160" r="156" fill="none" stroke="#ffffff" stroke-width="8"/>
+</svg>
