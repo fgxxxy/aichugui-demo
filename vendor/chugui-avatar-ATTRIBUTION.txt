@@ -1,0 +1,11 @@
+3D avatar attribution
+
+Original work: VRM1_Constraint_Twist_Sample v1.0.1
+Copyright (c) 2022 pixiv Inc.
+Source: https://raw.githubusercontent.com/vrm-c/vrm-specification/bc5963677d82c2b809629190c08e9e3f29abb4ba/samples/VRM1_Constraint_Twist_Sample/vrm/VRM1_Constraint_Twist_Sample.vrm
+Asset terms: VRM Public License 1.0
+License: https://vrm.dev/licenses/1.0/
+Model information: https://github.com/vrm-c/vrm-specification/tree/master/samples/VRM1_Constraint_Twist_Sample
+SHA-256: 12c2b97e95e700783a6a550dc0eee2d7880aeedccef9ae67bc4c5a2f0f2631a2
+
+The VRM's embedded terms allow anyone to use the avatar, including corporate use, and permit redistribution and modifications. The embedded metadata lists credit as optional. The binary is unchanged.

@@ -2,43 +2,103 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
-  <title>爱初贵 · 情感支持原型</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#263352">
+  <title>爱初贵 · 我想聊聊</title>
+  <link rel="icon" href="assets/tide.svg">
+  <link rel="preload" href="assets/dusk.webp" as="image">
+  <link rel="stylesheet" href="shore.css">
+  <link rel="stylesheet" href="journal.css">
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-view="home" aria-label="爱初贵首页">
-        <span class="brand-mark">爱</span>
-        <span><strong>爱初贵</strong><small>关系与成长支持</small></span>
+    <header class="masthead">
+      <a class="brand" href="#view-chat" data-view="chat" aria-label="爱初贵对话首页">
+        <img src="assets/tide.svg" width="41" height="38" alt="">爱初贵
       </a>
-      <div class="nav-label">情感支持</div>
-      <nav class="nav-group" aria-label="情感支持">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>首页</button>
-        <button class="nav-item" data-view="listen"><span class="nav-icon">◌</span>倾听与梳理</button>
-        <button class="nav-item" data-view="practice"><span class="nav-icon">↗</span>沟通练习室</button>
-        <button class="nav-item" data-view="review"><span class="nav-icon">↻</span>关系复盘</button>
+      <nav class="sidebar" aria-label="主要导航">
+        <button type="button" class="nav-item active" data-view="chat"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>对话</span></button>
+        <button type="button" class="nav-item" data-view="listen"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg><span>情绪梳理</span></button>
+        <button type="button" class="nav-item" data-view="practice"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span>沟通练习</span></button>
+        <button type="button" class="nav-item" data-view="review"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>关系复盘</span></button>
+        <button type="button" class="nav-item" data-view="toolbox"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>工具箱</span></button>
+        <button type="button" class="nav-item" data-view="home"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>全部</span></button>
       </nav>
-      <div class="nav-label nav-label-spaced">其他支持</div>
-      <nav class="nav-group" aria-label="其他支持">
-        <button class="nav-item" data-view="toolbox"><span class="nav-icon">▦</span>成长工具箱</button>
-        <button class="nav-item" data-view="resources"><span class="nav-icon">＋</span>资源导航</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="privacy-mini"><span class="dot"></span><span>本地演示<br><b>内容不会上传</b></span></div>
-        <div class="sidebar-note">这是一款日常自助与沟通练习工具，不是心理诊断或治疗服务。</div>
+      <div class="utilities">
+        <button type="button" id="sea-sound" aria-pressed="false" aria-label="海浪声" title="播放或暂停海浪声"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg><span>海浪声</span></button>
+        <button type="button" class="icon-button" data-open="resources" title="求助资源" aria-label="求助资源"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></button>
       </div>
-    </aside>
-
+      <span class="sr-only" id="crumb" aria-live="polite">对话</span>
+    </header>
     <main class="main-area">
-      <header class="topbar">
-        <div class="breadcrumb">爱初贵 <span>/</span> <b id="crumb">首页</b></div>
-        <div class="top-actions"><span class="prototype-tag"><i></i>课程原型 · 模拟回复</span><button class="avatar" aria-label="演示用户">同</button></div>
-      </header>
       <div class="content-wrap">
-        <section class="view active" id="view-home">
+        <section class="view active chat-view" id="view-chat" aria-label="对话">
+          <div class="chat-surface">
+            <div class="conversation">
+              <div class="chat-welcome" id="chat-welcome">
+                <h1>我想聊聊<svg class="ink-heart" aria-hidden="true" viewBox="0 0 75 72" fill="none"><path d="M34 61C25 48 8 36 8 21 8 8 25 10 34 31 41 13 63-3 66 14 69 30 49 50 30 62" stroke="currentColor" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+                <p>不着急，想到哪儿，就说到哪儿。</p>
+                <div class="chat-starts" id="chat-starts" role="group" aria-label="话题">
+                  <button type="button" data-topic="relationship" data-chat-prompt="我最近在一段关系里感到困惑，想先理清自己的感受。" aria-pressed="false"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>关系有点复杂</button>
+                  <button type="button" data-topic="pressure" data-chat-prompt="今天压力有点大，想找人聊聊。" aria-pressed="false"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>今天有点累</button>
+                  <button type="button" data-topic="practice" data-chat-prompt="我想练习一次更清楚地表达自己的需要。" aria-pressed="false"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></svg>想练习表达</button>
+                </div>
+                <button class="ritual-link" type="button" data-open="ritual">还没想好，先选个心情 <svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+              <div class="chat-log">
+                <div class="log-head"><span>本次对话</span><button type="button" class="icon-button" id="chat-clear" title="清空本次对话" aria-label="清空本次对话" hidden><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+                <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="对话内容" hidden></div>
+              </div>
+            </div>
+            <div class="chat-stage" id="chat-stage" data-state="idle">
+              <figure class="chat-portrait" id="chugui-stage">
+                <div class="chugui-visual" id="chugui-visual">
+                  <img class="chugui-fallback" src="assets/tide-portrait.webp" alt="初贵的静态肖像">
+                  <div class="chugui-model" id="chugui-model" role="group" tabindex="0" aria-label="初贵的立体形象" aria-describedby="chugui-hint" hidden></div>
+                  <div class="chugui-controls" id="chugui-controls" hidden>
+                    <button type="button" class="icon-button" id="chugui-left" title="向左转动人物" aria-label="向左转动人物" ><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <button type="button" class="icon-button" id="chugui-reset" title="人物回正" aria-label="人物回正" ><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+                    <button type="button" class="icon-button" id="chugui-right" title="向右转动人物" aria-label="向右转动人物" ><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                  </div>
+                </div>
+                <figcaption id="chugui-caption">
+                  <span id="chugui-hint" class="sr-only" hidden>拖动或按左右方向键转动，Home 键回正</span>
+                  <span id="chugui-activity" hidden></span>
+                  <span class="still-label">静态肖像</span>
+                  <button type="button" id="chat-voice-preview" title="试听一句" aria-label="试听一句" hidden><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg><span>试听一句</span></button>
+                  <button type="button" id="chat-avatar-toggle" aria-controls="chugui-visual" aria-expanded="true" title="隐藏形象" aria-label="隐藏形象"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="composer-wrap">
+              <div class="chat-status" id="chat-status" role="status" aria-live="polite"></div>
+              <form class="chat-composer" id="chat-form">
+                <label class="sr-only" for="chat-input">输入消息</label>
+                <textarea id="chat-input" rows="2" maxlength="2000" placeholder="此刻，我想说…" aria-describedby="chat-privacy"></textarea>
+                <div class="compose-tools">
+                  <button id="chat-settings-toggle" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="chat-settings" aria-label="连接设置" title="连接设置"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span id="chat-mode">本地引导</span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                  <div class="read-control"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><button type="button" id="chat-voice-toggle" aria-pressed="false" hidden>开启朗读</button></div>
+                  <span id="chat-privacy">内容仅留在本页，刷新即清除</span>
+                </div>
+                <button id="chat-send" type="submit" aria-label="发送消息" title="发送消息"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
+              </form>
+              <div class="chat-safety">18 岁以上自助练习，不提供诊断或急救。<button type="button" data-open="resources">寻求帮助 <svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
+            </div>
+            <dialog id="chat-settings" aria-labelledby="settings-title">
+              <div class="settings-head"><h2 id="settings-title">连接设置</h2><button type="button" class="icon-button" id="settings-close" title="关闭" aria-label="关闭" ><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+              <p>本地引导按固定步骤提问。启用 AI 后，消息将发送至你指定的后端和 OpenAI。</p>
+              <label for="chat-endpoint">后端地址</label>
+              <input id="chat-endpoint" type="url" inputmode="url" placeholder="https://example.workers.dev" autocomplete="url">
+              <label for="chat-passcode">访问口令</label>
+              <input id="chat-passcode" type="password" placeholder="请输入访问口令，勿填 API 密钥" autocomplete="off">
+              <p>切换模式会清空本次对话和草稿。浏览器只保存后端地址，发送时才验证口令。</p>
+              <div id="settings-error" role="alert"></div>
+              <div class="settings-actions"><button id="chat-local" type="button" hidden>切回本地引导</button><button type="button" id="chat-settings-save">保存连接设置</button></div>
+            </dialog>
+          </div>
+        </section>
+
+        <section class="view" id="view-home">
           <div class="welcome-row">
             <div>
               <div class="eyebrow"><span class="eyebrow-line"></span> 给情绪一点空间</div>
@@ -50,65 +110,65 @@
           <div class="hero-grid">
             <div class="hero-card">
               <div class="hero-card-top"><span class="hero-icon">◌</span><span class="mini-label">情感支持 · 从这里开始</span></div>
-              <h2>想说说最近发生的事吗？</h2>
-              <p>先不急着判断对错。用几句话讲讲发生了什么、你有什么感受。</p>
-              <button class="button button-primary" data-open="listen">开始梳理 <span>→</span></button>
+              <h2>有些话，先说出来就好。</h2>
+              <p>不用想好结论。可以从此刻最在意的一件事说起。</p>
+              <button class="button button-primary" data-open="chat">我想聊聊 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
               <div class="hero-foot"><span>约 3 分钟</span><span>·</span><span>可以随时退出</span></div>
             </div>
             <div class="companion-card" id="companion-card">
-              <div class="companion-portrait"><img src="assets/chugui-avatar.svg" alt="数字引导员初贵的插画形象"></div>
-              <div class="companion-body"><div class="companion-label"><span class="companion-status-dot"></span> 数字引导员 · 初贵</div><h2>从一个小小的停顿开始</h2><p>我会引导你选择今天想整理的事。随时可以跳过或关闭形象。</p><button class="button button-secondary" data-open="ritual">开始今日整理 <span>→</span></button><button class="companion-hide" id="companion-toggle" type="button">隐藏形象</button></div>
+              <div class="companion-portrait"><img src="assets/tide-avatar.jpg" alt="初贵的肖像"></div>
+              <div class="companion-body"><div class="companion-label"><span class="companion-status-dot"></span> 数字引导员 · 初贵</div><h2>先花一分钟，安顿此刻</h2><p>用两个选择找到今天的起点，随时可以跳过。</p><button class="button button-secondary" data-open="ritual">选一选现在的心情 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button><button class="companion-hide" id="companion-toggle" type="button">隐藏形象</button></div>
             </div>
           </div>
-          <div class="section-head"><div><h2>选择一个服务窗口</h2><p>按当下需要进入，模块彼此独立。</p></div><span class="section-index">01 / 03</span></div>
+          <div class="section-head"><div><h2>练习目录</h2><p>从你最在意的那件事开始。</p></div></div>
           <div class="module-grid">
-            <button class="module-card" data-open="listen"><span class="module-symbol symbol-teal">◌</span><span class="module-title">倾听与情绪梳理</span><span class="module-desc">把发生的事、感受和需要分开看</span><span class="module-arrow">→</span></button>
-            <button class="module-card" data-open="practice"><span class="module-symbol symbol-coral">↗</span><span class="module-title">沟通练习室</span><span class="module-desc">准备一段更清楚、更尊重彼此的表达</span><span class="module-arrow">→</span></button>
-            <button class="module-card" data-open="review"><span class="module-symbol symbol-yellow">↻</span><span class="module-title">关系复盘</span><span class="module-desc">回看互动，找出下一步的小行动</span><span class="module-arrow">→</span></button>
+            <button class="module-card" data-open="listen"><span class="module-symbol symbol-teal"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="module-title">倾听与情绪梳理</span><span class="module-desc">把发生的事、感受和需要分开看</span><span class="module-arrow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+            <button class="module-card" data-open="practice"><span class="module-symbol symbol-coral"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></span><span class="module-title">沟通练习室</span><span class="module-desc">准备一段更清楚、更尊重彼此的表达</span><span class="module-arrow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+            <button class="module-card" data-open="review"><span class="module-symbol symbol-yellow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><span class="module-title">关系复盘</span><span class="module-desc">回看互动，找出下一步的小行动</span><span class="module-arrow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
           </div>
-          <div class="section-head section-head-small"><div><h2>更多支持</h2><p>情感是主线，也可以按需要使用其他模块。</p></div><span class="section-index">02 / 03</span></div>
+          <div class="section-head section-head-small"><div><h2>更多支持</h2><p>给自己留一份记录，或找一个可以求助的人。</p></div></div>
           <div class="support-row">
-            <button class="support-card" data-open="toolbox"><span class="support-icon icon-blue">▦</span><span><b>成长工具箱</b><small>边界表达、压力整理、自我觉察</small></span><span class="module-arrow">→</span></button>
-            <button class="support-card" data-open="resources"><span class="support-icon icon-green">＋</span><span><b>专业资源导航</b><small>校园、医疗、社会与安全支持入口</small></span><span class="module-arrow">→</span></button>
-            <button class="support-card" data-open="handoff"><span class="support-icon icon-handoff">↗</span><span><b>跨平台接力卡</b><small>由你决定带走哪些信息</small></span><span class="module-arrow">→</span></button>
+            <button class="support-card" data-open="toolbox"><span class="support-icon icon-blue"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><b>成长工具箱</b><small>边界表达、压力整理、自我觉察</small></span><span class="module-arrow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+            <button class="support-card" data-open="resources"><span class="support-icon icon-green"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>专业资源导航</b><small>校园、医疗、社会与安全支持入口</small></span><span class="module-arrow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+            <button class="support-card" data-open="handoff"><span class="support-icon icon-handoff"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><span><b>跨平台接力卡</b><small>由你决定带走哪些信息</small></span><span class="module-arrow"><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
           </div>
-          <div class="notice-strip"><span class="notice-icon">i</span><span><b>关于本演示</b> 当前回复由本地规则模拟，不接入真实 AI，不会保存或上传输入内容。</span><button data-open="resources">查看支持边界</button></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><span><b>关于隐私</b> 练习内容只留在当前页面。主动连接 AI 后，对话消息会发送给后端和 OpenAI。</span><button data-open="resources">查看支持边界</button></div>
         </section>
 
         <section class="view" id="view-ritual">
           <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 开场仪式 · 可随时跳过</div><h1>给今天的自己一点空间</h1><p>用两个选择确定你想怎么开始。这里不做心理测评，也不会保存选择。</p></div>
           <div class="ritual-layout">
-            <div class="ritual-guide"><img src="assets/chugui-avatar.svg" alt="数字引导员初贵"><span>数字引导员 · 初贵</span><p id="ritual-guide-text">先选一个最接近此刻的感受。没有正确答案。</p></div>
+            <div class="ritual-guide"><img src="assets/tide-avatar.jpg" alt="初贵的肖像"><span>数字引导员 · 初贵</span><p id="ritual-guide-text">先选一个最接近此刻的感受。没有正确答案。</p></div>
             <div class="panel ritual-panel">
               <div class="ritual-progress" aria-label="开场进度"><i class="current"></i><i></i><i></i></div>
-              <div id="ritual-step-1" class="ritual-step"><div class="panel-kicker">第一步 · 此刻</div><h2>你现在更接近哪种感受？</h2><div class="ritual-options" role="group" aria-label="选择此刻感受"><button type="button" data-mood="有点乱">有点乱</button><button type="button" data-mood="委屈">委屈</button><button type="button" data-mood="平静">平静</button><button type="button" data-mood="说不清">说不清</button></div><button class="button button-primary" id="ritual-next-1" type="button">继续 <span>→</span></button></div>
-              <div id="ritual-step-2" class="ritual-step" hidden><div class="panel-kicker">第二步 · 期待</div><h2>今天想先做哪一件事？</h2><div class="ritual-options" role="group" aria-label="选择整理方式"><button type="button" data-mode="listen">先说一说</button><button type="button" data-mode="practice">练习表达</button><button type="button" data-mode="review">回看互动</button></div><button class="button button-primary" id="ritual-next-2" type="button">看看我的起点 <span>→</span></button></div>
-              <div id="ritual-step-3" class="ritual-step" hidden><div class="panel-kicker">第三步 · 起点</div><h2>从这里开始就好</h2><p id="ritual-summary"></p><button class="button button-primary" id="ritual-enter" type="button">进入服务窗口 <span>→</span></button></div>
+              <div id="ritual-step-1" class="ritual-step"><div class="panel-kicker">第一步 · 此刻</div><h2>你现在更接近哪种感受？</h2><div class="ritual-options" role="group" aria-label="选择此刻感受"><button type="button" data-mood="有点乱">有点乱</button><button type="button" data-mood="委屈">委屈</button><button type="button" data-mood="平静">平静</button><button type="button" data-mood="说不清">说不清</button></div><button class="button button-primary" id="ritual-next-1" type="button">继续 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button></div>
+              <div id="ritual-step-2" class="ritual-step" hidden><div class="panel-kicker">第二步 · 期待</div><h2>今天想先做哪一件事？</h2><div class="ritual-options" role="group" aria-label="选择整理方式"><button type="button" data-mode="listen">先说一说</button><button type="button" data-mode="practice">练习表达</button><button type="button" data-mode="review">回看互动</button></div><button class="button button-primary" id="ritual-next-2" type="button">看看我的起点 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button></div>
+              <div id="ritual-step-3" class="ritual-step" hidden><div class="panel-kicker">第三步 · 起点</div><h2>从这里开始就好</h2><div class="ritual-summary-grid"><div><span>此刻的感受</span><strong id="ritual-summary-mood"></strong></div><div><span>今天先做</span><strong id="ritual-summary-mode"></strong></div></div><p id="ritual-summary"></p><button class="button button-primary" id="ritual-enter" type="button">开始练习 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button></div>
               <button class="ritual-skip" id="ritual-skip" type="button">跳过开场，直接倾听与梳理</button>
             </div>
           </div>
         </section>
 
         <section class="view" id="view-listen">
-          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 情感支持 · 窗口 01</div><h1>倾听与情绪梳理</h1><p>先描述具体发生的事。我们会把事实、感受和需要分开整理。</p></div>
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 练习 01</div><h1>倾听与情绪梳理</h1><p>先描述具体发生的事。我们会把事实、感受和需要分开整理。</p></div>
           <div class="workspace-grid">
             <div class="panel">
               <div class="panel-head"><div><span class="panel-kicker">写给自己</span><h2>现在最想理清哪件事？</h2></div><span class="step-count">01</span></div>
               <label class="field-label" for="listen-input">发生了什么？</label>
               <textarea id="listen-input" rows="4" placeholder="只写你愿意分享的内容。可以用“刚才……让我……”开头。"></textarea>
               <div class="prompt-chips"><button data-fill="我不知道该怎么开口表达我的感受。">不知道怎么开口</button><button data-fill="我们刚刚有了分歧，我想先冷静一下。">刚发生了分歧</button><button data-fill="我最近一直在反复想一段关系。">反复想一段关系</button></div>
-              <button class="button button-primary" id="reflect-btn">帮我整理 <span>→</span></button>
+              <button class="button button-primary" id="reflect-btn">帮我整理 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
               <div class="panel-foot">请避免输入真实姓名、电话、住址等可识别信息。</div>
               <button class="quiet-link" data-open="handoff" type="button">结束整理并制作接力卡 →</button>
             </div>
             <div class="panel result-panel" id="listen-result">
-              <div class="empty-state"><span class="empty-orbit">◌</span><h3>你的整理结果会出现在这里</h3><p>我们会用“事实—感受—需要—下一步”帮助你组织想法，不替你决定关系。</p></div>
+              <div class="empty-state"><h3>整理会从这里展开</h3><p>写下一件事后，按这四个部分看看自己的想法。</p><div class="result-preview" aria-hidden="true"><span>01 <b>发生的事</b></span><span>02 <b>此刻的感受</b></span><span>03 <b>在意的需要</b></span><span>04 <b>可选的下一步</b></span></div></div>
             </div>
           </div>
         </section>
 
         <section class="view" id="view-practice">
-          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 情感支持 · 窗口 02</div><h1>沟通练习室</h1><p>先练习表达自己的体验和请求，不预设对方的想法，也不追求“话术控制”。</p></div>
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 练习 02</div><h1>沟通练习室</h1><p>先练习表达自己的体验和请求，不预设对方的想法，也不追求“话术控制”。</p></div>
           <div class="workspace-grid">
             <div class="panel">
               <div class="panel-head"><div><span class="panel-kicker">表达草稿</span><h2>这次沟通，你想达成什么？</h2></div><span class="step-count">02</span></div>
@@ -117,8 +177,8 @@
               <label class="field-label" for="practice-event">具体情境</label>
               <textarea id="practice-event" rows="3" placeholder="例如：聊天时对方很久没有回应，我有些不安。"></textarea>
               <label class="field-label" for="practice-need">你希望对方理解什么？</label>
-              <input id="practice-need" type="text" placeholder="例如：我希望我们能约定一个方便沟通的时间">
-              <button class="button button-primary" id="draft-btn">生成练习草稿 <span>→</span></button>
+              <input id="practice-need" type="text" placeholder="希望约个时间聊聊">
+              <button class="button button-primary" id="draft-btn">生成练习草稿 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
               <button class="quiet-link" data-open="handoff" type="button">结束练习并制作接力卡 →</button>
             </div>
             <div class="panel result-panel" id="draft-result">
@@ -128,7 +188,7 @@
         </section>
 
         <section class="view" id="view-review">
-          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 情感支持 · 窗口 03</div><h1>关系复盘</h1><p>复盘是理解互动，不是给任何一方贴标签或替你下结论。</p></div>
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 练习 03</div><h1>关系复盘</h1><p>回到当时的情境，看看自己需要什么，下一次想怎么做。</p></div>
           <div class="panel">
             <div class="panel-head"><div><span class="panel-kicker">一次小复盘</span><h2>按四个部分回看这件事</h2></div><span class="step-count">03</span></div>
             <div class="review-fields">
@@ -137,7 +197,7 @@
               <div><label class="field-label" for="review-need">03 · 我在意的需要</label><textarea id="review-need" rows="3" placeholder="例如：尊重、明确、陪伴、空间"></textarea></div>
               <div><label class="field-label" for="review-next">04 · 一个可选的小行动</label><textarea id="review-next" rows="3" placeholder="选择一件你能控制、并且愿意尝试的事"></textarea></div>
             </div>
-            <button class="button button-primary" id="review-btn">生成复盘卡片 <span>→</span></button>
+            <button class="button button-primary" id="review-btn">生成复盘卡片 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
             <div class="review-output" id="review-result" aria-live="polite"></div>
             <button class="quiet-link" data-open="handoff" type="button">结束复盘并制作接力卡 →</button>
           </div>
@@ -149,16 +209,32 @@
             <div class="panel"><div class="panel-head"><div><span class="panel-kicker">我的接力卡</span><h2>给下次的自己留一个起点</h2></div><span class="step-count">✦</span></div>
               <label class="field-label" for="handoff-mood">现在的感受</label><select id="handoff-mood"><option>说不清</option><option>有点乱</option><option>委屈</option><option>平静</option><option>比刚才稳定一些</option></select>
               <label class="field-label" for="handoff-mode">下次先做什么</label><select id="handoff-mode"><option value="listen">倾听与梳理</option><option value="practice">沟通练习</option><option value="review">关系复盘</option></select>
-              <label class="field-label" for="handoff-next">我愿意尝试的一小步（选填）</label><input id="handoff-next" maxlength="80" placeholder="例如：明天找一个安静时间再想想">
-              <button class="button button-primary" id="handoff-create" type="button">生成接力卡 <span>→</span></button><div class="panel-foot">卡片只在当前页面生成，不自动上传或保存。</div>
+              <label class="field-label" for="handoff-next">我愿意尝试的一小步（选填）</label><input id="handoff-next" maxlength="80" placeholder="明天再想一想">
+              <button class="button button-primary" id="handoff-create" type="button">生成接力卡 <span><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button><div class="panel-foot">卡片只在当前页面生成，不自动上传或保存。</div>
             </div>
             <div class="panel"><div class="panel-head"><div><span class="panel-kicker">在另一端继续</span><h2>粘贴接力卡</h2></div></div><label class="field-label" for="handoff-import">从网页或小程序复制的接力卡</label><textarea id="handoff-import" rows="5" placeholder="在这里粘贴你自己复制的接力卡"></textarea><button class="button button-secondary" id="handoff-restore" type="button">读取接力卡</button><div class="handoff-preview" id="handoff-preview" aria-live="polite"></div></div>
           </div>
-          <div class="panel handoff-output" id="handoff-output" hidden><div class="panel-kicker">收尾卡片</div><h2>今天先到这里</h2><p>这份卡片由你决定是否复制。需要暂停时，也可以直接关闭页面。</p><textarea id="handoff-code" rows="6" readonly aria-label="接力卡文本"></textarea><button class="button button-primary" id="handoff-copy" type="button">复制接力卡</button></div>
+          <section class="handoff-output" id="handoff-output" aria-labelledby="handoff-card-title" hidden>
+            <div class="handoff-ticket">
+              <div class="handoff-ticket-body">
+                <h2 id="handoff-card-title" tabindex="-1">留给下次的自己</h2>
+                <dl class="handoff-ticket-values">
+                  <div><dt>此刻感受</dt><dd id="handoff-card-mood"></dd></div>
+                  <div><dt>下次先做</dt><dd id="handoff-card-mode"></dd></div>
+                  <div id="handoff-card-action" hidden><dt>我愿意尝试的一小步</dt><dd id="handoff-card-next"></dd></div>
+                </dl>
+              </div>
+              <div class="handoff-ticket-share">
+                <button class="button button-primary" id="handoff-copy" type="button">复制接力卡</button>
+                <p>在网页或小程序的接力卡页面粘贴。</p>
+                <details id="handoff-plain-text"><summary>查看可复制文本</summary><textarea id="handoff-code" rows="3" readonly aria-label="接力卡文本"></textarea></details>
+              </div>
+            </div>
+          </section>
         </section>
 
         <section class="view" id="view-toolbox">
-          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 其他支持 · 可扩展模块</div><h1>成长工具箱</h1><p>除情感关系外，也支持自我觉察、边界练习和校园生活中的日常压力整理。</p></div>
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 自助练习</div><h1>成长工具箱</h1><p>除情感关系外，也支持自我觉察、边界练习和校园生活中的日常压力整理。</p></div>
           <div class="tool-grid">
             <button class="tool-card" data-tool="boundary"><span class="tool-mark mark-coral">01</span><b>边界表达卡</b><small>把“不舒服”变成清晰、尊重的表达。</small><span class="tool-link">打开工具 →</span></button>
             <button class="tool-card" data-tool="pause"><span class="tool-mark mark-yellow">02</span><b>冲突暂停卡</b><small>在情绪升高时，给双方一个暂停和回到沟通的时间。</small><span class="tool-link">打开工具 →</span></button>
@@ -167,24 +243,28 @@
             <button class="tool-card" data-tool="needs"><span class="tool-mark mark-lilac">05</span><b>关系需求清单</b><small>厘清我重视什么、可协商什么、暂时不确定什么。</small><span class="tool-link">打开工具 →</span></button>
             <button class="tool-card" data-tool="journal"><span class="tool-mark mark-cyan">06</span><b>情绪日记</b><small>仅在本次页面内整理；离开后不会保留。</small><span class="tool-link">打开工具 →</span></button>
           </div>
-          <div class="tool-detail" id="tool-detail"><span class="empty-orbit">▦</span><h3>选择一张工具卡</h3><p>工具箱按模块扩展，课程原型优先验证与情感支持相关的使用场景。</p></div>
+          <div class="tool-detail" id="tool-detail"><span class="empty-orbit">▦</span><h2>选择一张工具卡</h2><p>今天，有什么话想留给自己？</p></div>
         </section>
 
         <section class="view" id="view-resources">
-          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 其他支持 · 独立资源模块</div><h1>资源导航</h1><p>当自助工具不够时，连接现实中的支持。资源信息应以学校和所在地的官方渠道为准。</p></div>
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> 现实支持</div><h1>资源导航</h1><p>当自助工具不够时，连接现实中的支持。资源信息应以学校和所在地的官方渠道为准。</p></div>
           <div class="resource-grid">
             <article class="resource-card"><span class="resource-number">A</span><h2>校园心理支持</h2><p>查找学校官网或学生手册中的心理中心、预约流程和开放时间。</p><span class="resource-meta">请使用学校官方信息核对</span></article>
             <article class="resource-card"><span class="resource-number coral-number">B</span><h2>医疗与健康服务</h2><p>持续或明显影响生活的困扰，可咨询正规医疗机构或学校健康服务。</p><span class="resource-meta">本原型不提供诊断或治疗</span></article>
             <article class="resource-card"><span class="resource-number yellow-number">C</span><h2>可信任的人</h2><p>可以联系你信任的朋友、家人、辅导员或其他现实支持者。</p><span class="resource-meta">由你决定联系谁、分享多少</span></article>
             <article class="resource-card"><span class="resource-number green-number">D</span><h2>人身安全与紧急情况</h2><p>若正处于即时危险，先到安全地点并联系当地紧急服务或身边可提供帮助的人。</p><span class="resource-meta">中国大陆：紧急情况可拨 110 / 120</span></article>
           </div>
-          <div class="resource-boundary"><div class="boundary-mark">!</div><div><b>专业资源是独立模块</b><p>导航范围可按实际需求和核验能力扩展到校园、医疗、社会支持及安全资源，不局限于法律咨询。未核实的机构名称、电话和承诺不会展示。</p></div></div>
-          <div class="source-box"><b>演示用说明</b><span>当前页面为通用导航示例。正式版需逐条核验机构、适用地区、联系方式、开放时间与更新时间。</span></div>
+          <div class="resource-boundary"><div class="boundary-mark">!</div><div><b>需要有人陪你吗？</b><p>如果不知道怎么开口，可以直接说「我现在有点难受，你能陪我一会儿吗？」</p></div></div>
+          <div class="source-box"><b>紧急情况</b><span>有即时危险时，请优先去安全的地方，联系身边可信任的人和当地紧急服务。</span></div>
         </section>
       </div>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=shore"></script>
+  <script src="shore.js"></script>
+  <script src="chat.js"></script>
+  <script src="vendor/chugui-vrm.bundle.js"></script>
+  <script src="chugui-viewer.js"></script>
 </body>
 </html>

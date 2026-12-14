@@ -1,7 +1,8 @@
 (function () {
   "use strict";
   var titles = {
-    home: "首页",
+    chat: "AI 对话",
+    home: "功能入口",
     ritual: "今日整理",
     listen: "倾听与梳理",
     practice: "沟通练习室",
@@ -21,8 +22,19 @@
   };
   var ritual = { mood: "", mode: "" };
   var modeLabels = { listen: "倾听与梳理", practice: "沟通练习", review: "关系复盘" };
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var viewAnimation = null;
+  var ritualAnimation = null;
 
   function byId(id) { return document.getElementById(id); }
+  function revealResult(node) {
+    node.tabIndex = -1;
+    node.focus({ preventScroll: true });
+    var rect = node.getBoundingClientRect();
+    if (rect.top < 80 || rect.bottom > window.innerHeight - 80) {
+      node.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    }
+  }
   function escapeHtml(value) {
     return String(value || "").replace(/[&<>"']/g, function (ch) {
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
@@ -39,11 +51,27 @@
   }
   function openView(name) {
     if (!titles[name]) return;
+    var nextView = byId("view-" + name);
+    if (nextView.classList.contains("active")) return;
+    if (viewAnimation) { viewAnimation.cancel(); viewAnimation = null; }
     document.querySelectorAll(".view").forEach(function (view) { view.classList.remove("active"); });
-    document.querySelectorAll(".nav-item").forEach(function (item) { item.classList.toggle("active", item.dataset.view === name); });
-    byId("view-" + name).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(function (item) {
+      var selected = item.dataset.view === name;
+      item.classList.toggle("active", selected);
+      if (selected) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+    nextView.classList.add("active");
     byId("crumb").textContent = titles[name];
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (!reducedMotion.matches && nextView.animate) {
+      var animation = nextView.animate([
+        { opacity: 0.45, transform: "translateY(10px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 290, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      viewAnimation = animation;
+      animation.onfinish = function () { if (viewAnimation === animation) viewAnimation = null; };
+    }
   }
   function safetyNotice() {
     return '<div class="safety-box"><b>先确认现实安全</b>你提到的内容可能涉及即时伤害风险。本演示不会尝试用聊天解决危机。请优先到安全地点，联系你信任的人或当地紧急服务；在中国大陆，紧急危险可拨打 110 / 120。你也可以联系学校官方心理支持渠道。</div>';
@@ -68,6 +96,7 @@
     this.textContent = hidden ? "显示形象" : "隐藏形象";
   });
   function showRitualStep(step) {
+    if (ritualAnimation) { ritualAnimation.cancel(); ritualAnimation = null; }
     [1, 2, 3].forEach(function (n) { byId("ritual-step-" + n).hidden = n !== step; });
     document.querySelectorAll(".ritual-progress i").forEach(function (node, index) {
       node.classList.toggle("current", index < step);
@@ -77,6 +106,16 @@
       "接下来选一件最想先做的事。你随时可以改变选择。",
       "这只是一个起点。你可以停下、换窗口或直接结束。"
     ][step - 1];
+    var currentStep = byId("ritual-step-" + step);
+    revealResult(currentStep);
+    if (!reducedMotion.matches && currentStep.animate) {
+      var animation = currentStep.animate([
+        { opacity: 0.35, transform: "translateX(12px)" },
+        { opacity: 1, transform: "translateX(0)" }
+      ], { duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      ritualAnimation = animation;
+      animation.onfinish = function () { if (ritualAnimation === animation) ritualAnimation = null; };
+    }
   }
   document.querySelectorAll("[data-mood]").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -104,7 +143,9 @@
   });
   byId("ritual-next-2").addEventListener("click", function () {
     if (!ritual.mode) { notify("先选择今天想做的事。"); return; }
-    byId("ritual-summary").textContent = "你此刻选择了“" + ritual.mood + "”，想先做“" + modeLabels[ritual.mode] + "”。初贵会陪你把步骤理清，决定权始终在你。";
+    byId("ritual-summary-mood").textContent = ritual.mood;
+    byId("ritual-summary-mode").textContent = modeLabels[ritual.mode];
+    byId("ritual-summary").textContent = "这只是一个起点。过程中可以停下或换一个窗口。";
     byId("handoff-mood").value = ritual.mood;
     byId("handoff-mode").value = ritual.mode;
     showRitualStep(3);
@@ -120,16 +161,29 @@
       next: byId("handoff-next").value.trim().replace(/\s+/g, " ").slice(0, 80)
     };
     byId("handoff-code").value = "爱初贵接力卡·1\n" + JSON.stringify(card);
-    byId("handoff-output").hidden = false;
-    byId("handoff-output").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    byId("handoff-card-mood").textContent = card.mood;
+    byId("handoff-card-mode").textContent = modeLabels[card.mode];
+    byId("handoff-card-next").textContent = card.next;
+    byId("handoff-card-action").hidden = !card.next;
+    var output = byId("handoff-output");
+    output.hidden = false;
+    byId("handoff-card-title").focus({ preventScroll: true });
+    output.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
   });
+
+  function selectHandoffText() {
+    byId("handoff-plain-text").open = true;
+    byId("handoff-code").focus();
+    byId("handoff-code").select();
+    notify("已选中文本，请手动复制。");
+  }
+
   byId("handoff-copy").addEventListener("click", function () {
     var value = byId("handoff-code").value;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(function () { notify("接力卡已复制。"); }).catch(function () { byId("handoff-code").select(); notify("复制失败，已选中文本，请手动复制。"); });
+      navigator.clipboard.writeText(value).then(function () { notify("接力卡已复制。"); }).catch(selectHandoffText);
     } else {
-      byId("handoff-code").select();
-      notify("已选中文本，请手动复制。");
+      selectHandoffText();
     }
   });
   byId("handoff-restore").addEventListener("click", function () {
@@ -145,6 +199,7 @@
       byId("handoff-next").value = card.next.slice(0, 80);
       preview.innerHTML = '<div class="result-block"><b>已读取接力卡</b><span>感受：' + escapeHtml(card.mood) + '<br>下次先做：' + modeLabels[card.mode] + '<br>一小步：' + escapeHtml(card.next || "暂时留空") + '</span></div><button type="button" class="button button-primary" id="handoff-continue">继续整理 <span>→</span></button>';
       byId("handoff-continue").addEventListener("click", function () { openView(card.mode); });
+      revealResult(preview);
     } catch (error) { notify("接力卡格式不正确。"); }
   });
 
@@ -154,6 +209,7 @@
     if (!text) { notify("先写下你愿意分享的一句话。"); byId("listen-input").focus(); return; }
     if (containsRisk(text)) {
       output.innerHTML = '<div class="result-content">' + safetyNotice() + '<p>如果你愿意，可以先告诉身边可信任的人：“我现在需要你陪我去一个安全的地方。”</p></div>';
+      revealResult(output);
       return;
     }
     output.innerHTML = '<div class="result-content"><h3>先把想法分成四部分</h3>' +
@@ -161,7 +217,8 @@
       '<div class="result-block"><b>可能的感受</b><span>试着从紧张、失落、委屈、困惑、安心或生气中选一个，也可以换成你自己的词。</span></div>' +
       '<div class="result-block"><b>你可能在意的需要</b><span>例如尊重、清晰、陪伴、空间或被认真倾听。由你来判断哪些符合。</span></div>' +
       '<div class="result-block"><b>一个可选的小步骤</b><span>先暂停几分钟，或写下想问对方的一句话。你不必现在就做决定。</span></div>' +
-      '<p class="panel-foot">演示规则生成 · 不是诊断，也不代表对对方动机的判断</p></div>';
+      '<p class="panel-foot">这份整理由本地规则生成，仅供自我回顾。</p></div>';
+    revealResult(output);
   });
 
   byId("draft-btn").addEventListener("click", function () {
@@ -171,15 +228,17 @@
     var out = byId("draft-result");
     if (!eventText) { notify("先补充一条具体情境。"); byId("practice-event").focus(); return; }
     if (containsRisk(eventText + " " + need)) {
-      out.innerHTML = '<div class="result-content">' + safetyNotice() + '<p>沟通练习不是处理即时危险的方式。请先优先确保安全。</p></div>';
+      out.innerHTML = '<div class="result-content">' + safetyNotice() + '<p>请先确保安全，等安全后再考虑是否沟通。</p></div>';
+      revealResult(out);
       return;
     }
     var ask = need || "我们可以找个合适的时间谈谈吗？";
     out.innerHTML = '<div class="result-content"><h3>你的沟通练习草稿</h3>' +
       '<div class="result-block"><b>表达目标</b><span>' + escapeHtml(goal) + '</span></div>' +
-      '<div class="result-block"><b>可以这样开始</b><span>“关于' + escapeHtml(eventText) + '，我注意到自己有些在意。我想先说说我的感受，也听听你的想法。' + escapeHtml(ask) + '”</span></div>' +
+      '<div class="result-block"><label class="field-label" for="practice-draft">可以这样开始</label><textarea id="practice-draft" rows="4">关于' + escapeHtml(eventText) + '，我注意到自己有些在意。我想先说说我的感受，也听听你的想法。' + escapeHtml(ask) + '</textarea></div>' +
       '<div class="result-block"><b>发送前检查</b><span>这段话是否符合你的真实感受？请求是否具体？你是否愿意在这个时间和场合沟通？</span></div>' +
       '<p class="panel-foot">这只是可编辑草稿，不会替你发送，也不保证对方的反应。</p></div>';
+    revealResult(out);
   });
 
   byId("review-btn").addEventListener("click", function () {
@@ -192,21 +251,35 @@
     if (!fields.some(function (entry) { return entry[1].trim(); })) { notify("至少填写一项，再开始复盘。"); return; }
     if (containsRisk(fields.map(function (entry) { return entry[1]; }).join(" "))) {
       byId("review-result").innerHTML = '<div class="review-card">' + safetyNotice() + '</div>';
+      revealResult(byId("review-result"));
       return;
     }
     var content = fields.map(function (entry) {
       return "<p><strong>" + entry[0] + "：</strong>" + (entry[1].trim() ? escapeHtml(entry[1]) : "暂时留空") + "</p>";
     }).join("");
     byId("review-result").innerHTML = '<div class="review-card"><h3>我的关系复盘</h3>' + content + '<p>这份记录只用于整理你的想法，不足以判断任何人的全部动机。</p></div>';
+    revealResult(byId("review-result"));
   });
 
-  document.querySelectorAll("[data-tool]").forEach(function (button) {
+  // Drafts live in the current tab only, just like the other exercises.
+  var toolDrafts = Object.create(null);
+  var tools = document.querySelectorAll("[data-tool]");
+  tools.forEach(function (button) {
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-controls", "tool-detail");
     button.addEventListener("click", function () {
       var copy = toolCopy[button.dataset.tool];
       var detail = byId("tool-detail");
-      detail.innerHTML = "<h3>" + escapeHtml(copy[0]) + "</h3><p>" + escapeHtml(copy[2]) + "</p>" +
+      tools.forEach(function (tool) {
+        tool.setAttribute("aria-pressed", String(tool === button));
+      });
+      detail.innerHTML = "<h2>" + escapeHtml(copy[0]) + "</h2><p>" + escapeHtml(copy[2]) + "</p>" +
         '<textarea rows="3" aria-label="' + escapeHtml(copy[0]) + '填写区" placeholder="' + escapeHtml(copy[1]) + '"></textarea>' +
-        '<button class="button button-primary tool-copy">复制到剪贴板 <span>→</span></button>';
+        '<button class="button button-primary tool-copy">复制到剪贴板</button>';
+      var field = detail.querySelector("textarea");
+      field.value = toolDrafts[button.dataset.tool] || "";
+      field.addEventListener("input", function () { toolDrafts[button.dataset.tool] = field.value; });
+      revealResult(detail);
       detail.querySelector(".tool-copy").addEventListener("click", function () {
         var text = detail.querySelector("textarea").value.trim();
         if (!text) { notify("先在卡片中整理你的内容。"); return; }
