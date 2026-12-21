@@ -221,6 +221,12 @@
     revealResult(output);
   });
 
+  function draftSentence(text) {
+    if (/[。！？…!?.][”’"'」』）)]*$/.test(text)) return text;
+    var phrase = text.replace(/[，,、；;：:]+$/, "");
+    return phrase + (/[吗呢]$/.test(phrase) ? "？" : "。");
+  }
+
   byId("draft-btn").addEventListener("click", function () {
     var eventText = byId("practice-event").value.trim();
     var need = byId("practice-need").value.trim();
@@ -232,12 +238,13 @@
       revealResult(out);
       return;
     }
-    var ask = need || "我们可以找个合适的时间谈谈吗？";
+    var ask = need ? draftSentence(need) : "我们可以找个合适的时间聊聊吗？";
     out.innerHTML = '<div class="result-content"><h3>你的沟通练习草稿</h3>' +
       '<div class="result-block"><b>表达目标</b><span>' + escapeHtml(goal) + '</span></div>' +
-      '<div class="result-block"><label class="field-label" for="practice-draft">可以这样开始</label><textarea id="practice-draft" rows="4">关于' + escapeHtml(eventText) + '，我注意到自己有些在意。我想先说说我的感受，也听听你的想法。' + escapeHtml(ask) + '</textarea></div>' +
+      '<div class="result-block"><label class="field-label" for="practice-draft">可以这样开始</label><textarea id="practice-draft" rows="4"></textarea></div>' +
       '<div class="result-block"><b>发送前检查</b><span>这段话是否符合你的真实感受？请求是否具体？你是否愿意在这个时间和场合沟通？</span></div>' +
       '<p class="panel-foot">这只是可编辑草稿，不会替你发送，也不保证对方的反应。</p></div>';
+    byId("practice-draft").value = draftSentence(eventText) + ask;
     revealResult(out);
   });
 
