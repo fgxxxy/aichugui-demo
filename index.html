@@ -7,11 +7,12 @@
   <title>爱初贵 · 我想聊聊</title>
   <link rel="icon" href="assets/tide.svg">
   <link rel="preload" href="assets/dusk.webp" as="image">
-  <link rel="stylesheet" href="shore.css">
-  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="shore.css?v=tide3">
+  <link rel="stylesheet" href="journal.css?v=tide3">
 </head>
 <body>
   <div class="app-shell">
+    <canvas class="shore-light" aria-hidden="true"></canvas>
     <header class="masthead">
       <a class="brand" href="#view-chat" data-view="chat" aria-label="爱初贵对话首页">
         <img src="assets/tide.svg" width="41" height="38" alt="">爱初贵
@@ -54,7 +55,7 @@
               <figure class="chat-portrait" id="chugui-stage">
                 <div class="chugui-visual" id="chugui-visual">
                   <img class="chugui-fallback" src="assets/tide-portrait.webp" alt="初贵的静态肖像">
-                  <div class="chugui-model" id="chugui-model" role="group" tabindex="0" aria-label="初贵的立体形象" aria-describedby="chugui-hint" hidden></div>
+                  <div class="chugui-model" id="chugui-model" role="button" tabindex="0" aria-label="与初贵打招呼" aria-describedby="chugui-hint" title="轻点打招呼，拖动转身" hidden></div>
                   <div class="chugui-controls" id="chugui-controls" hidden>
                     <button type="button" class="icon-button" id="chugui-left" title="向左转动人物" aria-label="向左转动人物" ><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
                     <button type="button" class="icon-button" id="chugui-reset" title="人物回正" aria-label="人物回正" ><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -62,7 +63,7 @@
                   </div>
                 </div>
                 <figcaption id="chugui-caption">
-                  <span id="chugui-hint" class="sr-only" hidden>拖动或按左右方向键转动，Home 键回正</span>
+                  <span id="chugui-hint" class="sr-only" hidden>轻点或按回车键打招呼，拖动或按左右方向键转动，Home 键回正</span>
                   <span id="chugui-activity" hidden></span>
                   <span class="still-label">静态肖像</span>
                   <button type="button" id="chat-voice-preview" title="试听一句" aria-label="试听一句" hidden><svg class="icon " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg><span>试听一句</span></button>
@@ -262,9 +263,9 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js?v=practice2"></script>
-  <script src="shore.js"></script>
-  <script src="chat.js"></script>
+  <script src="shore.js?v=tide3"></script>
+  <script src="chat.js?v=tide3"></script>
   <script src="vendor/chugui-vrm.bundle.js"></script>
-  <script src="chugui-viewer.js"></script>
+  <script src="chugui-viewer.js?v=tide3"></script>
 </body>
 </html>

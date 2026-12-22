@@ -45,6 +45,8 @@ body:has(.chat-view.active) {
   background-color:#242c52;
   color:#fff;
 }
+.app-shell {position:relative}
+.shore-light {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .app-shell:has(.chat-view.active) {
   background:linear-gradient(to bottom,rgba(11,19,53,.28),transparent 26%,transparent 64%,rgba(12,17,50,.66) 100%),
     linear-gradient(90deg,#141d493d,transparent 64%),url("assets/dusk.webp") 50% 50%/cover no-repeat;
@@ -151,6 +153,36 @@ body:has(.chat-view.active) :is(.utilities button:hover,.icon-button:hover) {bac
 .chat-author {display:block;margin-bottom:5px;font-size:13px;color:#ffd4b9}
 .user .chat-bubble {margin-left:auto;background:#ffdfcb;padding:10px 15px;border-radius:8px 8px 0 8px;color:#27223e}
 .user .chat-author {display:none}
+
+@media (prefers-reduced-motion:no-preference) {
+  .app-shell:has(.chat-view.active) .shore-light {display:block}
+  .chat-welcome h1,.chat-welcome p,.chat-starts,.ritual-link {
+    animation:shore-rise .55s cubic-bezier(.21,.73,.25,1) backwards;
+  }
+  .chat-welcome p {animation-delay:.07s}
+  .chat-starts {animation-delay:.13s}
+  .ritual-link {animation-delay:.18s}
+  .ink-heart path {animation:heart-stroke .74s .23s ease-out backwards;stroke-dasharray:222}
+  .chat-composer {transition:box-shadow .24s}
+  .chat-starts button[aria-pressed=true] .icon {animation:topic-mark .42s ease-out}
+  .chat-message.user .chat-bubble {animation:shore-rise .34s ease-out backwards}
+  .chat-message.assistant:not(.immediate) .chat-bubble {animation:shore-rise .44s ease-out backwards}
+  .chat-message.assistant:not(.immediate) p {animation:shore-rise .4s .12s ease-out backwards}
+  #chat-settings[open] {animation:shore-rise .26s ease-out}
+  #sea-sound[aria-pressed=true] path,#chugui-activity::before {
+    transform-box:fill-box;transform-origin:center;
+    animation:shore-voice .75s ease-in-out infinite alternate;
+  }
+  #sea-sound path:nth-child(2n) {animation-delay:-.53s}
+  #sea-sound path:nth-child(3n) {animation-delay:-.28s}
+  #chugui-activity::before {content:"";width:2px;height:14px;background:var(--peach);box-shadow:4px 0,-4px 0;margin-inline:4px}
+  .nav-item.active:after {animation:shore-underline .37s ease-out;transform-origin:center}
+}
+@keyframes shore-rise {from {opacity:0;transform:translateY(12px)}}
+@keyframes heart-stroke {from {stroke-dashoffset:222} to {stroke-dashoffset:0}}
+@keyframes topic-mark {50% {transform:rotate(-12deg) scale(1.2)}}
+@keyframes shore-voice {from {transform:scaleY(.42)} to {transform:scaleY(1.12)}}
+@keyframes shore-underline {from {transform:translateX(-50%) scaleX(.2)}}
 
 #chat-settings {max-width:440px;width:calc(100% - 24px);padding:26px;color:var(--ink);border:0;background:var(--paper);border-radius:8px;box-shadow:0 25px 60px #16182940}
 #chat-settings::backdrop {background:#10163488;backdrop-filter:blur(8px)}

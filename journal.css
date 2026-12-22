@@ -332,7 +332,32 @@
   .companion-portrait img { width: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .view.active :is(.page-heading, .welcome-row)::after {
+    animation: reveal-shore .49s cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .view.active .eyebrow-line, .ritual-progress .current {
+    transform-origin: left;
+    animation: fill-rule .38s ease-out backwards;
+  }
+  .view.active :is(.workspace-grid, .ritual-layout, .hero-grid, .tool-grid, .resource-grid),
+  #view-review.active > .panel {
+    animation: open-journal .38s .05s ease-out backwards;
+  }
+  .ritual-options button.selected { animation: choose-topic .32s ease-out; }
+  .view.active :is(.result-content, .review-card):not(:has(.safety-box)) > *,
+  .view.active :is(.tool-detail, .handoff-preview, .handoff-ticket-values) > *,
+  .view.active :is(.handoff-ticket, .ritual-summary-grid) {
+    animation: open-journal .33s cubic-bezier(.2,.72,.2,1) backwards;
+  }
+  .view.active :is(.result-content, .review-card, .tool-detail, .handoff-ticket-values) > :nth-child(2) { animation-delay: .06s; }
+  .view.active :is(.result-content, .review-card, .tool-detail, .handoff-ticket-values) > :nth-child(3) { animation-delay: .12s; }
+  .view.active :is(.result-content, .review-card, .tool-detail) > :nth-child(4) { animation-delay: .18s; }
+  .view.active :is(.result-content, .review-card) > :nth-child(n+5) { animation-delay: .24s; }
   .module-arrow, .button svg { transition: transform 180ms ease; }
   :is(.module-card, .support-card):hover .module-arrow, .button:hover svg { transform: translateX(3px); }
   .toast { transition: opacity 160ms ease; }
 }
+@keyframes reveal-shore { from { clip-path: inset(98% 0 0); } to { clip-path: inset(0); } }
+@keyframes fill-rule { from { transform: scaleX(0); } }
+@keyframes open-journal { from { opacity: .1; transform: translateY(13px); } }
+@keyframes choose-topic { 50% { transform: translateY(-3px); } }

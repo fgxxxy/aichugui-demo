@@ -67,8 +67,49 @@
   var lastFrame = 0;
   var nextBlink = 0;
   var syllable = 0;
+  var torso, leftArm, rightArm, elbow, wrist;
+  var cues = {};
   var eventStep = Math.PI / 6;
   var topicYaws = { relationship: -.35, practice: .32, pressure: .53 };
+
+  function rest() { cues = {}; }
+  function cue(name) {
+    if (name === "reset" || motion.matches || !chat.classList.contains("active")) {
+      rest();
+      return;
+    }
+    var now = performance.now();
+    if (name === "input") {
+      // Sustain a listening pose while typing instead of nodding at every keystroke.
+      if (!cues.input || now - cues.lastInput > 1950) cues.input = now;
+      cues.lastInput = now;
+    } else if (name === "send") {
+      cues.lastInput = Math.min(cues.lastInput || 0, now - 1280);
+      cues.send = now;
+      cues.reply = 0;
+      reset();
+    } else if (name === "reply") {
+      // Local replies are synchronous. Let the first nod finish without delaying the text.
+      cues.reply = Math.max(now, (cues.send || -1000) + 500);
+    } else if (name === "tap" && (!cues.tap || now - cues.tap > 1850)) {
+      reset();
+      cues.tap = now;
+    }
+    wake();
+  }
+
+  stage.addEventListener("chugui-cue", function (event) { cue(event.detail); });
+
+  function ease(t) {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * (3 - 2 * t);
+  }
+
+  function gesture(now, start, rise, hold, fall) {
+    if (!start) return 0;
+    var elapsed = now - start;
+    return ease(elapsed / rise) * (1 - ease((elapsed - rise - hold) / fall));
+  }
 
   function render() { if (ready) renderer.render(scene, camera); }
 
@@ -96,6 +137,11 @@
     var talking = stage.dataset.state === "speaking" && !motion.matches;
     var thinking = stage.dataset.state === "thinking" && !motion.matches;
     var time = now / 1000;
+    var listen = gesture(now, cues.input, 420, cues.lastInput - cues.input + 860, 670);
+    var nod = gesture(now, cues.send, 275, 45, 450);
+    var reply = gesture(now, cues.reply, 425, 200, 710);
+    var tap = gesture(now, cues.tap, 520, 820, 510);
+    var wave = tap * Math.sin((now - (cues.tap || 0)) / 106);
     var blink = 0;
     if (!motion.matches) {
       if (!nextBlink || time > nextBlink + .19) nextBlink = time + 2.8 + Math.random() * 2.9;
@@ -106,12 +152,19 @@
     avatar.expressionManager.setValue("blink", blink);
     avatar.expressionManager.setValue("aa", mouth * .78);
     avatar.expressionManager.setValue("oh", mouth * .24);
-    avatar.expressionManager.setValue("relaxed", thinking ? .14 : .035);
-    avatar.expressionManager.setValue("happy", thinking ? 0 : .11);
-    head.rotation.x = thinking ? .09 + Math.sin(time * 2.1) * .045 : (talking ? Math.sin(time * 2.5) * .048 : .015);
-    head.rotation.y = .13;
-    head.rotation.z = thinking ? Math.sin(time * 1.4) * .06 : -.065;
-    model.position.y = motion.matches ? 0 : Math.sin(time * 1.6) * .002;
+    avatar.expressionManager.setValue("happy", thinking ? 0 : .1 + tap * .49);
+    avatar.expressionManager.setValue("relaxed", .03 + (thinking ? .1 : 0) + listen * .08 + reply * .15);
+    var breath = motion.matches ? 0 : Math.sin(time * 1.65);
+    var tilt = thinking ? .07 + Math.sin(time * 2.1) * .045 : (talking ? Math.sin(time * 2.5) * .048 : .015);
+    head.rotation.x = tilt + .12 * listen + .185 * nod - .057 * reply;
+    head.rotation.y = .13 - .16 * listen + .09 * reply + .065 * tap;
+    head.rotation.z = (thinking ? Math.sin(time * 1.4) * .06 : -.065) + .17 * listen - .09 * reply + .18 * tap;
+    model.position.y = breath * .003 - nod * .01 + reply * .005;
+    if (torso) torso.rotation.set(.047 * listen + .055 * nod + .008 * breath, -.085 * listen + .09 * reply, .03 * listen - .04 * tap);
+    if (leftArm) leftArm.rotation.set(-.07 * listen, 0, -1.4 + .08 * reply);
+    if (rightArm) rightArm.rotation.set(-.07 * listen, .51 * tap + 1.1 * Math.sin(Math.PI * tap), 1.4 - .31 * tap - .08 * reply);
+    if (elbow) elbow.rotation.z = -2.42 * tap + .085 * wave;
+    if (wrist) wrist.rotation.set(-1.37 * tap, 0, -.16 * tap + .24 * wave, "ZXY");
     avatar.springBoneManager?.reset();
     avatar.update(delta);
     render();
@@ -127,8 +180,6 @@
   function aim(yaw, direct) {
     targetYaw = yaw;
     if (motion.matches || direct) {
-      cancelAnimationFrame(frame);
-      frame = 0;
       model.rotation.y = targetYaw;
       render();
     } else wake();
@@ -146,20 +197,25 @@
     if (event.key === "ArrowLeft") aim(targetYaw - eventStep);
     else if (event.key === "ArrowRight") aim(targetYaw + eventStep);
     else if (event.key === "Home") reset();
+    else if (event.key === "Enter" || event.key === " ") cue("tap");
     else return;
     event.preventDefault();
   });
   viewer.addEventListener("pointerdown", function (event) {
     if (!event.isPrimary || event.button !== 0) return;
-    pointer = { id: event.pointerId, x: event.clientX, yaw: model.rotation.y };
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: model.rotation.y };
     aim(pointer.yaw, true);
     viewer.setPointerCapture(event.pointerId);
     viewer.classList.add("dragging");
   });
   viewer.addEventListener("pointermove", function (event) {
     if (pointer && pointer.id === event.pointerId) {
+      if (Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) > 6) pointer.moved = true;
       aim(pointer.yaw + (event.clientX - pointer.x) * 0.014, true);
     }
+  });
+  viewer.addEventListener("pointerup", function (event) {
+    if (pointer && pointer.id === event.pointerId && !pointer.moved) cue("tap");
   });
   viewer.addEventListener("lostpointercapture", function () {
     pointer = null;
@@ -171,11 +227,11 @@
     aim(Math.round((targetYaw - yaw) / turn) * turn + yaw);
   }).observe(welcome, { attributes: true, attributeFilter: ["data-active-topic"] });
   new ResizeObserver(resize).observe(viewer);
-  new MutationObserver(wake).observe(chat, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(function () { rest(); wake(); }).observe(chat, { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(wake).observe(stage, { attributes: true, attributeFilter: ["data-state"] });
   stage.addEventListener("speech-boundary", function () { syllable = performance.now(); });
   document.addEventListener("visibilitychange", wake);
-  motion.addEventListener("change", wake);
+  motion.addEventListener("change", function () { rest(); wake(); });
 
   renderer.domElement.addEventListener("webglcontextlost", function (event) {
     event.preventDefault();
@@ -226,8 +282,11 @@
     avatar = loaded;
     model.add(avatar.scene);
     headY = head.getWorldPosition(new T.Vector3()).y;
-    var leftArm = avatar.humanoid.getNormalizedBoneNode("leftUpperArm");
-    var rightArm = avatar.humanoid.getNormalizedBoneNode("rightUpperArm");
+    torso = avatar.humanoid.getNormalizedBoneNode("spine");
+    leftArm = avatar.humanoid.getNormalizedBoneNode("leftUpperArm");
+    rightArm = avatar.humanoid.getNormalizedBoneNode("rightUpperArm");
+    elbow = avatar.humanoid.getNormalizedBoneNode("rightLowerArm");
+    wrist = avatar.humanoid.getNormalizedBoneNode("rightHand");
     if (leftArm) leftArm.rotation.z = -1.4;
     if (rightArm) rightArm.rotation.z = 1.4;
     model.rotation.y = defaultYaw;

@@ -39,6 +39,10 @@
   input.spellcheck = false;
   updateMode();
 
+  function gesture(name) {
+    stage.dispatchEvent(new CustomEvent("chugui-cue", { detail: name }));
+  }
+
   function updateMode() {
     mode.textContent = passcode ? "AI 对话" : "本地引导";
     privacy.textContent = passcode ? "消息将发送给后端和 OpenAI，请勿填写身份信息。" : "内容仅留在本页，刷新即清除";
@@ -150,13 +154,14 @@
   }).observe(stage.closest(".view"), { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("pagehide", stopReading);
 
-  function addMessage(role, text) {
+  function addMessage(role, text, urgent) {
     if (welcomeAnimation) { welcomeAnimation.cancel(); welcomeAnimation = null; }
     welcome.hidden = true;
     clearButton.hidden = false;
     list.hidden = false;
     var row = document.createElement("div");
     row.className = "chat-message " + role;
+    if (urgent) row.classList.add("immediate");
     var bubble = document.createElement("div");
     bubble.className = "chat-bubble";
     var name = document.createElement("span");
@@ -168,6 +173,7 @@
     row.appendChild(bubble);
     list.appendChild(row);
     list.scrollTop = list.scrollHeight;
+    if (role === "assistant" && !urgent) gesture("reply");
   }
 
   function addRetry(text) {
@@ -195,12 +201,13 @@
   async function send(text, displayUser) {
     if (pending) return;
     stopReading();
+    gesture("send");
     if (displayUser) { addMessage("user", text); input.value = ""; }
     status.textContent = "";
     // Local turns stay in the visible log only, never in the outbound history.
     if (!passcode) {
       var prompt = localPrompt(text);
-      addMessage("assistant", prompt);
+      addMessage("assistant", prompt, riskPattern.test(text));
       readReply(prompt);
       input.focus({ preventScroll: true });
       return;
@@ -231,7 +238,7 @@
       if (!response.ok) throw new Error(data.error || "服务暂时不可用，请稍后重试。");
       if (!data.reply || typeof data.reply !== "string") throw new Error("回复格式异常，请重试。");
       messages = history.concat({ role: "assistant", content: data.reply.slice(0, 2000) });
-      addMessage("assistant", data.reply);
+      addMessage("assistant", data.reply, riskPattern.test(text));
       status.textContent = "";
       if (stage.closest(".view").classList.contains("active")) readReply(data.reply);
     } catch (error) {
@@ -268,11 +275,13 @@
     button.addEventListener("click", function () {
       selectTopic(button);
       input.value = button.dataset.chatPrompt;
+      gesture("input");
       input.focus({ preventScroll: true });
     });
   });
   input.addEventListener("input", function () {
     if (!input.value) selectTopic(null);
+    gesture(input.value ? "input" : "reset");
   });
   settingsButton.addEventListener("click", function () {
     addressField.value = endpoint;
@@ -313,6 +322,7 @@
   clearButton.addEventListener("click", clearConversation);
   function clearConversation() {
     stopReading();
+    gesture("reset");
     requestId++;
     if (controller) controller.abort();
     controller = null;
